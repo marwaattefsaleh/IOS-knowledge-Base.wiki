@@ -11,8 +11,8 @@ This page explains how Swift’s value types (struct, enum, Array, Dictionary, S
 * When assigned to a variable or passed to a function, the **entire value is copied**.  
 * Commonly used for **data models** where immutability and safety are desired.  
 * Declared with the `struct` keyword.  
-
-### Example
+<br>
+**Example**
 
 ```swift
 struct Point {
@@ -135,9 +135,10 @@ struct Timer: Resettable {
 }
 ```
 
-Without mutating, a struct conforming to Resettable couldn’t change its properties.<br>
-
+Without mutating, a struct conforming to Resettable couldn’t change its properties.
+<br>
 This makes value types powerful in Swift and central to Protocol-Oriented Programming (POP).
+
 ---
 ### Copy-on-Write (COW) in Swift
 Copy-on-Write (COW) is an optimization technique used in Swift to make value types efficient, especially for large collections like Array, Dictionary, and Set.
