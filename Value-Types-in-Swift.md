@@ -26,7 +26,7 @@ p2.x = 10
 print(p1.x) // 0 → unaffected
 ```
 
-## How to Mutate Struct in Swift?
+### How to Mutate Struct in Swift?
 Why Structs Behave Differently<br>
 In Swift, structs are value types.
 * When you assign a struct to a new variable or pass it to a function, a copy is created.
@@ -140,7 +140,7 @@ Without mutating, a struct conforming to Resettable couldn’t change its proper
 This makes value types powerful in Swift and central to Protocol-Oriented Programming (POP).
 
 ---
-### Copy-on-Write (COW) in Swift
+## Copy-on-Write (COW) in Swift
 Copy-on-Write (COW) is an optimization technique used in Swift to make value types efficient, especially for large collections like Array, Dictionary, and Set.
 
 Instead of immediately copying memory when assigning a value type, Swift delays the copy until the data is actually modified.
@@ -314,7 +314,7 @@ NSMutableArray *b = a;
 NSLog(@"%@", a); // (1,2,3,4) → mutated too
 ```
 ---
-### Where Value Types Live (Stack vs Heap)
+## Where Value Types Live (Stack vs Heap)
 Small, fixed-size structs/enums (e.g., Int, Bool, Point(x: Int, y: Int)) → allocated on the stack. <br>
 Stack is fast, automatically cleaned up when scope ends.
 ```
@@ -328,7 +328,7 @@ var arr = [1, 2, 3]
 // stack: pointer + count + capacity
 // heap: elements [1, 2, 3]
 ```
-### Thread Safety Benefit
+## Thread Safety Benefit
 * Since value types are independent copies,
 * No two threads can accidentally mutate the same instance (unlike classes).
 * This makes concurrent programming in Swift safer.
