@@ -17,12 +17,18 @@ swapValues(</span><span><span class="hljs-operator">&amp;</span></span><span>x, 
 <h2 data-start="913" data-end="945"><strong data-start="916" data-end="945">2. Generics vs Base Class</strong></h2>
 <p data-start="947" data-end="1068">Sometimes developers wonder if they should use <strong data-start="994" data-end="1006">generics</strong> or just <strong data-start="1015" data-end="1044">inherit from a base class</strong>. Here’s the difference:</p>
 <div class="_tableContainer_1rjym_1"><div tabindex="-1" class="_tableWrapper_1rjym_13 group flex w-fit flex-col-reverse">
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+
+
 Feature | Generics | Base Class
 -- | -- | --
 Type Safety | Strong type safety at compile time | Can require casting, less type-safe
 Flexibility | Works with any type without knowing it in advance | Limited to the inheritance hierarchy
 Performance | No runtime type checks needed | Might require runtime casting
 Reusability | Can reuse logic for any type | Reusable only for subclass types
+
+
+
 
 </div></div>
 <p data-start="1519" data-end="1547"><strong data-start="1519" data-end="1547">Example using Base Class</strong></p>
