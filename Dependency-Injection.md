@@ -81,3 +81,15 @@ let homeViewModel = component.viewModel
 - Ensuring compile-time safety.
 
 <img width="817" height="193" alt="Screenshot 2025-11-11 at 5 38 56 PM" src="https://github.com/user-attachments/assets/e02e746f-81ed-4d66-9fe5-1331e023b391" />
+
+## 🧩 Common DI Frameworks in Swift
+<img width="791" height="170" alt="Screenshot 2025-11-11 at 6 09 16 PM" src="https://github.com/user-attachments/assets/5270e6d0-593a-4898-beba-b9a5ec1bc56e" />
+
+# 🧠 When to Use Each
+- Manual DI:
+  - ✅ For small to medium apps.
+  - ✅ When you want full control and simplicity.
+
+- DI Framework:
+  - ✅ For large, modular projects with many dependencies.
+  - ✅ When you want automation and compile-time safety.
