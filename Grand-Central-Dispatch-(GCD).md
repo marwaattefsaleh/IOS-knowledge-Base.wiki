@@ -120,6 +120,35 @@ for url in urls {
 group.notify(queue: .main) {
     print("All downloads completed")
 }
-- Explanation:
-  - Each async task is added to the DispatchGroup.
-  - notify triggers after all tasks finish, allowing safe UI updates.
+  - Explanation:
+    - Each async task is added to the DispatchGroup.
+    - notify triggers after all tasks finish, allowing safe UI updates.
+
+- Example: Using enter() and leave()
+```
+let group = DispatchGroup()
+
+group.enter()
+DispatchQueue.global().async {
+    // Simulate network task
+    sleep(2)
+    print("Task 1 finished")
+    group.leave()
+}
+
+group.enter()
+DispatchQueue.global().async {
+    sleep(1)
+    print("Task 2 finished")
+    group.leave()
+}
+
+// Wait for all tasks
+group.notify(queue: .main) {
+    print("All tasks completed")
+}
+
+  - Key Points:
+    - enter()/leave() are useful for tasks that don’t naturally use the group: parameter.
+    - Ensures proper tracking of tasks even if they are dynamic or conditional.
+```
