@@ -120,6 +120,7 @@ for url in urls {
 group.notify(queue: .main) {
     print("All downloads completed")
 }
+```
   - Explanation:
     - Each async task is added to the DispatchGroup.
     - notify triggers after all tasks finish, allowing safe UI updates.
@@ -147,8 +148,7 @@ DispatchQueue.global().async {
 group.notify(queue: .main) {
     print("All tasks completed")
 }
-
+```
   - Key Points:
     - enter()/leave() are useful for tasks that don’t naturally use the group: parameter.
     - Ensures proper tracking of tasks even if they are dynamic or conditional.
-```
