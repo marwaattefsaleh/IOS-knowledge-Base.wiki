@@ -68,7 +68,7 @@ p2.x </span><span><span class="hljs-operator">=</span></span><span> </span><span
 <h2 data-start="1913" data-end="1934">4. <strong data-start="1919" data-end="1934">Performance</strong></h2>
 <ul data-start="1936" data-end="2214">
 <li data-start="1936" data-end="2031">
-<p data-start="1938" data-end="2031">Swift’s compiler can perform <strong data-start="1967" data-end="1986">static dispatch</strong> for structs and enums, making code faster.</p>
+<p data-start="1938" data-end="2031">Swift’s compiler can perform <strong data-start="1967" data-end="1986">static dispatch (compile time)</strong> for structs and enums, making code faster.</p>
 </li>
 <li data-start="2032" data-end="2131">
 <p data-start="2034" data-end="2131">Objective-C relies on <strong data-start="2056" data-end="2076">dynamic dispatch</strong> for almost everything, which can be slightly slower.</p>
