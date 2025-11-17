@@ -129,7 +129,7 @@ fetchData { result in
 A closure marked as @Sendable is safe to pass across concurrency domains.
 ```
 func fetch(@Sendable task: @escaping () -> Void) { }
-``
+```
 - Rules:
   - No shared mutable state
   - No capturing non-Sendable types
@@ -144,12 +144,14 @@ self.completion = {
 }
 ```
 
+
 Use [weak self]:
 ```
 self.completion = { [weak self] in
     self?.doSomething()
 }
 ```
+
 # Common Use Cases
  - Completion handlers
  - Async tasks
