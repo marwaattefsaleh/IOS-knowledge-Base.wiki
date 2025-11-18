@@ -471,3 +471,115 @@ Group allows both branches to produce the same overall concrete type.
 ## 🧠 Summary Table
 
 <img width="748" height="365" alt="Screenshot 2025-11-19 at 1 48 22 AM" src="https://github.com/user-attachments/assets/abbdbf5e-4ce2-4a97-b5a0-b7bf96778ff8" />
+
+# ✅ What is ViewBuilder in SwiftUI?
+ViewBuilder is a special SwiftUI attribute (a result builder) that allows you to write multiple views inside a closure and SwiftUI will combine them into a single view.
+
+In short:
+
+ViewBuilder lets you write “declarative UI code” with multiple views inside one closure — without needing return statements.
+- 🔵 Why Does SwiftUI Need ViewBuilder?
+
+In normal Swift functions, you must return one value.
+
+But in SwiftUI, you often write:
+```
+var body: some View {
+    VStack {
+        Text("Hello")
+        Image(systemName: "star")
+    }
+}
+```
+
+The closure inside VStack { ... } actually contains two different views.
+
+Without @ViewBuilder, this would be illegal Swift code — you can’t return two values.
+
+- SwiftUI solves this using ViewBuilder, which:
+  - Accepts multiple children
+  - Infers layout containers (TupleView)
+  - Automatically builds a combined view
+
+## 🔶 What ViewBuilder Actually Does
+
+This:
+```
+VStack {
+    Text("Hello")
+    Image("star")
+}
+
+```
+Is transformed into code like:
+```
+ViewBuilder.buildBlock(
+    Text("Hello"),
+    Image("star")
+)
+```
+
+And then SwiftUI internally wraps them in a TupleView.
+
+This is thanks to result builder functions:
+
+- buildBlock
+
+- buildOptional
+
+- buildEither
+
+- buildArray
+
+## 📦 Where is @ViewBuilder used?
+
+You see it almost everywhere in SwiftUI:
+
+- 1. In containers
+```
+VStack { ... }
+HStack { ... }
+ZStack { ... }
+Form { ... }
+List { ... }
+```
+- 2. In body (implicitly)
+
+You don’t need to write it — SwiftUI adds it automatically.
+
+- 3. In custom view initializers
+
+You can write your own ViewBuilder-powered APIs:
+```
+struct CustomCard<Content: View>: View {
+    @ViewBuilder var content: () -> Content
+
+    var body: some View {
+        VStack {
+            content()
+        }
+    }
+}
+```
+## 🔥 Conditional Views with ViewBuilder
+
+ViewBuilder supports if and switch:
+```
+VStack {
+    Text("Title")
+
+    if isLoggedIn {
+        Text("Welcome back")
+    } else {
+        Text("Please sign in")
+    }
+}
+```
+
+This works because ViewBuilder rewrites it using:
+- buildEither(first:)
+- buildEither(second:)
+- buildOptional
+
+## 🧠 Summary (Interview-Level)
+<img width="818" height="326" alt="Screenshot 2025-11-19 at 1 52 09 AM" src="https://github.com/user-attachments/assets/4a4d0c28-dc8b-4f1e-a482-25e05ea3aa3c" />
