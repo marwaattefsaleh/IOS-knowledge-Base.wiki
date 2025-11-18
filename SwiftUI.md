@@ -374,3 +374,100 @@ struct MyApp: App {
 </li>
 </ul>
 <p>Let me know if you want diagrams, code samples, animations, or UIKit-to-SwiftUI comparison tables!</p></body></html>
+
+# ✅ some vs any in SwiftUI
+Swift has two ways to use protocols as types:
+- Opaque types → some
+- Existential types → any
+
+  - They behave differently and are used in different scenarios.
+
+## 🔵 some – Opaque Type
+Meaning:
+“I will return one specific concrete type, but I am hiding which one.”
+
+- Key Properties
+  - Compiler knows the exact type at compile time.
+  - Caller does not know the concrete type.
+  - Fast (no dynamic dispatch / no heap boxing).
+  - Used a lot in SwiftUI, especially for View-building.
+
+Example
+```
+var body: some View {
+    Text("Hello")
+}
+```
+- Here, body always returns one specific View type, even if it’s complex after modifiers.
+
+- When to use some
+  - When you want static dispatch (better performance).
+  - When returning a single, fixed type, but want to hide it.
+  - Almost always for SwiftUI views.
+
+## 🔴 any – Existential Type
+Meaning:
+“I can store any type that conforms to this protocol.”
+
+- Key Properties
+  - Used for heterogeneous collections and values of multiple types.
+  - Dynamic dispatch (slower, uses runtime lookup).
+  - Does not require the same underlying concrete type.
+  - Can erase type differences.
+
+Example
+```
+let items: [any View] = [
+    Text("A"),
+    Image(systemName: "star")
+]
+```
+You cannot write this using some View because the elements have different types.
+
+- When to use any
+  - When you need to store multiple different concrete types that conform to a protocol.
+  - In architectures/abstractions like:
+    - Repositories
+    - Logging
+    - Network managers
+
+# ⚡ SwiftUI Practical Differences
+- 1. body must use some View
+
+Why?
+- Because SwiftUI builds a type tree of views at compile time.
+- Returning any View would erase too much type information.
+
+❌ Not allowed:
+```
+var body: any View { ... }
+```
+- 2. Dynamic view switching requires any View or conditional some View
+Using any View:
+```
+var content: any View {
+    if isLoggedIn {
+        return Text("Home")
+    } else {
+        return Text("Login")
+    }
+}
+```
+
+Using some View with type consistency:
+```
+var body: some View {
+    Group {
+        if isLoggedIn {
+            HomeView()
+        } else {
+            LoginView()
+        }
+    }
+}
+```
+Group allows both branches to produce the same overall concrete type.
+
+## 🧠 Summary Table
+
+<img width="748" height="365" alt="Screenshot 2025-11-19 at 1 48 22 AM" src="https://github.com/user-attachments/assets/abbdbf5e-4ce2-4a97-b5a0-b7bf96778ff8" />
