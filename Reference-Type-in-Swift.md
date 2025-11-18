@@ -73,12 +73,7 @@ b.count </span><span><span class="hljs-operator">+=</span></span><span> </span><
 </li>
 </ul>
 <h3 data-start="1887" data-end="1914">Reference Types and ARC</h3>
-<div class="_tableContainer_1rjym_1"><div tabindex="-1" class="_tableWrapper_1rjym_13 group flex w-fit flex-col-reverse">
-Reference Type | ARC Effect | Optional? | Typical Use Case
--- | -- | -- | --
-strong | Increases reference count | No | Default ownership
-weak | Does not increase reference count | Yes | Break retain cycles, optional relationships
-unowned | Does not increase reference count | No | When object lifetime is guaranteed
+<img width="909" height="276" alt="Screenshot 2025-11-19 at 12 28 08 AM" src="https://github.com/user-attachments/assets/b7256b8c-7d5d-4eb8-929b-4f1dac1dbcc9" />
 
 </div></div>
 <hr data-start="2320" data-end="2323">
