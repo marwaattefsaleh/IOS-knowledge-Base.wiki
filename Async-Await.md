@@ -207,16 +207,3 @@ Thread hops | manual | automatic
 ❌ Blocking with <code inline="">sleep()</code> instead of <code inline="">Task.sleep()</code><br>
 ❌ Using detached tasks accidentally<br>
 ❌ Ignoring cancellation</p>
-<hr>
-<p>If you want, I can add:</p>
-<ul>
-<li>
-<p>diagrams</p>
-</li>
-<li>
-<p>real examples from your movie app (repository + async networking)</p>
-</li>
-<li>
-<p>bridging Combine → async/</p>
-</li>
-</ul></body></html>
