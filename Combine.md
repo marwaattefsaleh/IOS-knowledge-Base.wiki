@@ -378,4 +378,3 @@ Error handling | Complex | Simple
 <hr>
 <h2>18. Conclusion</h2>
 <p>Combine is extremely powerful for building reactive, asynchronous pipelines especially when dealing with <strong>streams of values</strong>, <strong>UI bindings</strong>, <strong>network requests</strong>, and <strong>complex transformations</strong>.</p>
-<p>If you need additional sections—diagrams, examples from your movie app, or advanced operators—just tell me!</p></body></html>
