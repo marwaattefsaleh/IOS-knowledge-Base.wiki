@@ -303,20 +303,3 @@ queue.addOperations([opFetch, opParse, opSave], waitUntilFinished: false)
 <p>Use asynchronous operation template for long tasks</p>
 </li>
 </ul>
-<hr>
-<p>If you want:</p>
-<ul>
-<li>
-<p>diagrams</p>
-</li>
-<li>
-<p>real-world examples from your movie app architecture</p>
-</li>
-<li>
-<p>advanced async operations examples</p>
-</li>
-<li>
-<p>performance comparisons with Swift concurrency</p>
-</li>
-</ul>
-<p>Just tell me!</p></body></html>
