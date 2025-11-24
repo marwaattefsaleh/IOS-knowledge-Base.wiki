@@ -1,6 +1,7 @@
 # iOS Design Patterns – Detailed Wiki
 
 Comprehensive guide covering classic design patterns, their intent, flow diagrams, iOS/Swift real examples, and implementation snippets.
+<img width="683" height="214" alt="Screenshot 2025-11-24 at 9 54 11 AM" src="https://github.com/user-attachments/assets/3247f192-6f90-44c4-a405-a2de726d1975" />
 
 # 🧩 Creational Design Patterns
 Creational patterns focus on object creation, controlling how objects are constructed and instantiated.
@@ -345,6 +346,18 @@ Separate UI logic from business logic.
 
 ```
 View ↔ ViewModel ↔ Model
+     ┌──────────┐
+     │   View   │
+     └─────┬────┘
+           │ Binding
+     ┌─────▼──────┐
+     │ ViewModel   │
+     └─────┬──────┘
+           │
+     ┌─────▼──────┐
+     │   Model     │
+     └─────────────┘
+
 ```
 
 ### **iOS Example (SwiftUI)**
@@ -372,4 +385,41 @@ Controller ↔ Model
 ### **Where Used**
 
 UIKit default architecture.
+
+VIPER
+```
+ View → Presenter → Interactor → Entity → Router
+
+```
+Benefits
+
+Very modular
+
+Best for large enterprise apps
+
+Clean Architecture
+```
+Presentation → Domain → Data → External
+ UI (SwiftUI/VC)
+        │
+        ▼
+ Presentation (ViewModels)
+        │
+        ▼
+ Domain (UseCases + Entities)
+        │
+        ▼
+ Data (Repository + DataSources)
+        │
+        ▼
+ External (API, Database)
+
+```
+Benefits
+
+Use cases layer
+
+Highly testable
+
+Dependency rule: flow only inwards
 
