@@ -197,3 +197,24 @@ Think of @ModelActor like a bank teller desk:
 ## Summary
 
 @ModelActor is SwiftData’s built-in actor that isolates database operations. It ensures thread-safe access to @Model objects without you needing to manually manage concurrency. All reads and writes happen safely inside the actor.
+
+
+# @Attribute
+<img width="688" height="211" alt="Screenshot 2025-11-24 at 5 09 03 AM" src="https://github.com/user-attachments/assets/82db1b83-c76e-4450-b543-6f3303c00a0f" />
+
+
+Example:
+```
+@Attribute(.indexed) var title: String
+@Attribute(.defaultValue(false)) var isRecommended: Bool
+```
+
+## Key Points
+- @Attribute is mandatory only if you want constraints or metadata; otherwise, plain properties are stored automatically.
+- It does not make a property computed; it’s still persisted in the database.
+- Works only inside @Model classes.
+
+## Why use @Attribute(.unique) for id
+- Ensures no duplicates in the database
+- Acts like a primary key
+- Useful for fetching or updating objects reliably
