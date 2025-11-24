@@ -5,7 +5,7 @@ Comprehensive guide covering classic design patterns, their intent, flow diagram
 # 🧩 Creational Design Patterns
 Creational patterns focus on object creation, controlling how objects are constructed and instantiated.
 ---
-## 1. **Singleton Pattern**
+##  **Singleton Pattern**
 
 ### **Intent**
 
@@ -37,7 +37,7 @@ final class NetworkManager {
 ```
 
 ---
-## 2. **Factory Pattern**
+## **Factory Pattern**
 
 ### **Intent**
 
@@ -74,7 +74,7 @@ struct PaymentFactory {
 ```
 
 ---
-## 3. **Builder Pattern**
+##  **Builder Pattern**
 
 ### **Intent**
 
@@ -108,7 +108,7 @@ Create clones of registered objects.
 # Structural Design Patterns
 Structural patterns focus on how objects are composed.
 ---
-## 4. **Adapter Pattern**
+##  **Adapter Pattern**
 
 ### **Intent**
 
@@ -140,7 +140,7 @@ class LegacyAdapter: DataProvider {
 }
 ```
 ---
-## 11. **Repository Pattern**
+##  **Repository Pattern**
 
 ### **Intent**
 
@@ -157,7 +157,7 @@ ViewModel → Repository → (Local/Remote/Data sources)
 Used already in your movie app structure.
 
 ---
-## 12. **Decorator Pattern**
+##  **Decorator Pattern**
 
 ### **Intent**
 
@@ -174,7 +174,7 @@ Component → Decorator → Behavior
 Middleware around API calls (retry, token refresh, logging).
 
 ---
-## 13. **Facade Pattern**
+##  **Facade Pattern**
 
 ### **Intent**
 
@@ -215,7 +215,7 @@ Provides an object that controls access to another object.
 These patterns focus on how objects communicate.
 
 ---
-## 10. **Coordinator Pattern**
+## **Coordinator Pattern**
 
 ### **Intent**
 
@@ -235,7 +235,7 @@ protocol Coordinator {
 }
 ```
 ---
-## 9. **Strategy Pattern**
+##  **Strategy Pattern**
 
 ### **Intent**
 
@@ -251,8 +251,8 @@ Context → Strategy
 
 Sorting strategy, payment method selection.
 
-
-## 5. **Observer Pattern**
+---
+##  **Observer Pattern**
 
 ### **Intent**
 
@@ -274,7 +274,7 @@ Subject → Observer1
 NotificationCenter.default.addObserver(...)
 ```
 ---
-## 8. **Delegation Pattern**
+##  **Delegation Pattern**
 
 ### **Intent**
 
@@ -296,7 +296,7 @@ protocol LoginDelegate: AnyObject {
 }
 ```
 ---
-## 14. **Dependency Injection Pattern**
+##  **Dependency Injection Pattern**
 
 ### **Intent**
 
@@ -319,7 +319,7 @@ init(repository: MoviesRepository) {}
 ```
 
 ---
-## 15. **State Pattern**
+##  **State Pattern**
 
 ### **Intent**
 
@@ -335,7 +335,7 @@ Authentication state, onboarding flow.
 Architectures define the overall structure of an app.
 
 ---
-## 6. **MVVM Pattern**
+##  **MVVM Pattern**
 
 ### **Intent**
 
@@ -360,7 +360,7 @@ struct MoviesView: View {
 }
 ```
 ---
-## 7. **MVC Pattern**
+##  **MVC Pattern**
 
 ### **Flow**
 
