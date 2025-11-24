@@ -385,19 +385,18 @@ Controller ↔ Model
 ### **Where Used**
 
 UIKit default architecture.
-
-VIPER
+---
+# VIPER
 ```
  View → Presenter → Interactor → Entity → Router
 
 ```
-Benefits
+- Benefits
+  - Very modular
+  - Best for large enterprise apps
+---
 
-Very modular
-
-Best for large enterprise apps
-
-Clean Architecture
+# Clean Architecture
 ```
 Presentation → Domain → Data → External
  UI (SwiftUI/VC)
@@ -415,11 +414,8 @@ Presentation → Domain → Data → External
  External (API, Database)
 
 ```
-Benefits
-
-Use cases layer
-
-Highly testable
-
-Dependency rule: flow only inwards
+- Benefits
+  - Use cases layer
+  - Highly testable
+  - Dependency rule: flow only inwards
 
