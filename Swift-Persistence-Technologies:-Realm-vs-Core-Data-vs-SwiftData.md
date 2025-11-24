@@ -358,3 +358,71 @@ class TodoItem {
 <p>When to mix them with cloud backends (Firebase, Supabase, etc.)</p>
 </li>
 </ul></body></html>
+
+# Fetching in Realm vs SwiftData vs Core Data
+Fetching data is one of the core operations in any persistent storage system.
+Although Realm, SwiftData, and Core Data all allow you to fetch objects, the way they fetch data and manage memory, threading, and query execution is fundamentally different.
+
+This guide explains how fetching works across all three systems in a clear and interview-ready format.
+
+# Core Data — Fetching
+**How Core Data Fetches Data**
+- Uses NSFetchRequest to describe a SQL-like query.
+- Predicates are converted into SQL WHERE clauses.
+- Sorting is executed by SQLite unless using in-memory stores.
+- Returns faults (lightweight object shells) until properties are accessed.
+- Requires correct context confinement for thread safety.
+
+🔹 Example
+```
+let request: NSFetchRequest<Experience> = Experience.fetchRequest()
+request.predicate = NSPredicate(format: "isRecommended == true")
+request.sortDescriptors = [NSSortDescriptor(key: "order", ascending: true)]
+
+let results = try context.fetch(request)
+```
+## Key Characteristics
+<img width="778" height="285" alt="Screenshot 2025-11-24 at 7 27 38 AM" src="https://github.com/user-attachments/assets/ed73ce43-3065-412b-b6f3-42549b411332" />
+
+# Realm — Fetching
+**How Realm Fetches Data**
+- Uses Results<T> which is a lazy, auto-updating query.
+- Realm does not fetch all objects into memory on query.
+- Filtering happens inside the Realm C++ storage engine.
+- Objects reflect database state in real time (live objects).
+
+🔹 Example
+```
+let results = realm.objects(Experience.self)
+    .filter("isRecommended == true AND likesNo > 10")
+    .sorted(byKeyPath: "order")
+```
+🔹 Key Characteristics
+<img width="657" height="318" alt="Screenshot 2025-11-24 at 7 30 40 AM" src="https://github.com/user-attachments/assets/a1f0b444-5928-44f6-a689-4ac0a1a63769" />
+
+# SwiftData — Fetching
+**How SwiftData Fetches Data**
+- Uses FetchDescriptor (the modern replacement for NSFetchRequest).
+- Uses a type-safe Swift Predicate DSL.
+- Built on top of Core Data’s engine but with:
+  - cleaner API
+  - automatic context management
+  - Works with @ModelActor for thread safety.
+
+🔹 Example
+```
+let descriptor = FetchDescriptor<ExperienceModel>(
+    predicate: #Predicate { $0.isRecommended == true },
+    sortBy: [SortDescriptor(\.order)]
+)
+
+let results = try context.fetch(descriptor)
+```
+🔹 Key Characteristics
+<img width="768" height="270" alt="Screenshot 2025-11-24 at 7 32 21 AM" src="https://github.com/user-attachments/assets/7636a0fe-90d5-4baf-88b7-87e6a5c6a56a" />
+
+# Side-by-Side Comparison Table
+<img width="798" height="513" alt="Screenshot 2025-11-24 at 7 32 30 AM" src="https://github.com/user-attachments/assets/15a08424-b1e7-4ca3-aab1-ea814fa18ada" />
+
+
+
