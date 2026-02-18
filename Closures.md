@@ -33,34 +33,60 @@ let c2 = c1   // both refer to the same closure instance
 ```
 They behave just like classes in terms of copying and identity.
 
-# 🔹 Capturing Values
-Closures capture variables from their surrounding scope.
+# Capturing Values in Swift Closures
+Closures capture variables (bindings) from their surrounding scope.
+By default, Swift closures capture the variable itself, not a snapshot of its value.
 
-- Capturing value types → captured by copy
+### Default Capture Behavior
+Closures capture variables by reference to their storage, regardless of whether the type is a value type or reference type.
+
+- Example with a Value Type
 ```
 var x = 10
-let closure = { print(x) }  // captures a copy of x
+let closure = { print(x) }
+
+x = 20
+closure()   // prints 20
+```
+- Even though Int is a value type, the closure prints 20.
+
+Why?
+Because the closure captures the variable x, not a copy of the value 10.
+
+# Capturing a Snapshot (Capture List)
+To capture a value at the moment the closure is created, use a capture list:
+```
+var x = 10
+let closure = { [x] in
+    print(x)
+}
+
 x = 20
 closure()   // prints 10
 ```
-- Capturing reference types → captured by reference
+Here, [x] creates a copy of the value at closure creation time.
+
+Example with a Reference Type
+
 ```
-class Counter { var value = 0 }
+class Counter { 
+    var value = 0 
+}
+
 let c = Counter()
 
-let closure = { c.value += 1 }
+let closure = { 
+    c.value += 1 
+}
+
 closure()
 print(c.value)   // 1
 ```
-# 🔹 Mutating Captured Variables
-Structs are captured by value, but closure gets its own copy, not the original.
-```
-var counter = 0
-let closure = { counter += 1 }  // counter copied
-closure()
-print(counter)  // still 0
-```
-- To mutate external variables explicitly, Swift requires inout or reference type.
+
+Explanation:
+- The closure captures the variable c
+- c references a class instance
+- Modifying c.value affects the same shared object
 
 #🔹 Capture Lists
 Capture lists control how values are captured.
