@@ -322,9 +322,3 @@ To make an iOS app more secure:
 * Validate everything server-side.
 * Follow OWASP and iOS best practices.
 
-If you want, I can add:
-
-* Architecture diagrams
-* Example of secure token flow
-* Code templates for secure network layers
-* Common vulnerabilities in real apps and how to fix them
