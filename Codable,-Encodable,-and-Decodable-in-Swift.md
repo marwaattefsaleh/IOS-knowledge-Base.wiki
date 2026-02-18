@@ -138,13 +138,13 @@
 </span><span><span class="hljs-punctuation">}</span></span><span>
 </span></span></code></div></div></pre>
 <h3 data-start="2465" data-end="2483">Custom Mapping</h3>
-<pre class="overflow-visible! px-0!" data-start="2485" data-end="2663"><div class="contain-inline-size rounded-2xl corner-superellipse/1.1 relative bg-token-sidebar-surface-primary"><div class="sticky top-[calc(var(--sticky-padding-top)+9*var(--spacing))]"><div class="absolute end-0 bottom-0 flex h-9 items-center pe-2"><div class="bg-token-bg-elevated-secondary text-token-text-secondary flex items-center gap-4 rounded-sm px-2 font-sans text-xs"></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="whitespace-pre! language-swift"><span><span><span class="hljs-keyword">struct</span></span><span> </span><span><span class="hljs-title class_">User</span></span><span>: </span><span><span class="hljs-title class_ inherited__">Codable</span></span><span> {
-    </span><span><span class="hljs-keyword">let</span></span><span> id: </span><span><span class="hljs-type">Int</span></span><span>
-    </span><span><span class="hljs-keyword">let</span></span><span> fullName: </span><span><span class="hljs-type">String</span></span><span>
+<pre class="overflow-visible! px-0!" data-start="2485" data-end="2663"><div class="contain-inline-size rounded-2xl corner-superellipse/1.1 relative bg-token-sidebar-surface-primary"><div class="sticky top-[calc(var(--sticky-padding-top)+9*var(--spacing))]"><div class="absolute end-0 bottom-0 flex h-9 items-center pe-2"><div class="bg-token-bg-elevated-secondary text-token-text-secondary flex items-center gap-4 rounded-sm px-2 font-sans text-xs"></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="whitespace-pre! language-swift">struct User: Codable{
+  let id: Int
+  let fullName: String
 
-    </span><span><span class="hljs-keyword">enum</span></span><span> </span><span><span class="hljs-title class_">CodingKeys</span></span><span>: </span><span><span class="hljs-title class_ inherited__">String</span></span><span>, </span><span><span class="hljs-title class_ inherited__">CodingKey</span></span><span> {
-        </span><span><span class="hljs-keyword">case</span></span><span> id
-        </span><span><span class="hljs-keyword">case</span></span><span> fullName </span><span><span class="hljs-operator">=</span></span><span> </span><span><span class="hljs-string">"full_name"</span></span><span>
+   enum CodingKeys: String, CodingKey {
+        case id
+        case fullName ="full_name"
     }
 }
 </span></span></code></div></div></pre>
@@ -197,36 +197,36 @@
 <p data-start="3160" data-end="3178">Providing defaults</p>
 </li>
 </ul>
-<pre class="overflow-visible! px-0!" data-start="3180" data-end="3617"><div class="contain-inline-size rounded-2xl corner-superellipse/1.1 relative bg-token-sidebar-surface-primary"><div class="sticky top-[calc(var(--sticky-padding-top)+9*var(--spacing))]"><div class="absolute end-0 bottom-0 flex h-9 items-center pe-2"><div class="bg-token-bg-elevated-secondary text-token-text-secondary flex items-center gap-4 rounded-sm px-2 font-sans text-xs"></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="whitespace-pre! language-swift"><span><span><span class="hljs-keyword">struct</span></span><span> </span><span><span class="hljs-title class_">User</span></span><span>: </span><span><span class="hljs-title class_ inherited__">Decodable</span></span><span> {
-    </span><span><span class="hljs-keyword">let</span></span><span> id: </span><span><span class="hljs-type">Int</span></span><span>
-    </span><span><span class="hljs-keyword">let</span></span><span> isActive: </span><span><span class="hljs-type">Bool</span></span><span>
+<pre class="overflow-visible! px-0!" data-start="3180" data-end="3617"><div class="contain-inline-size rounded-2xl corner-superellipse/1.1 relative bg-token-sidebar-surface-primary"><div class="sticky top-[calc(var(--sticky-padding-top)+9*var(--spacing))]"><div class="absolute end-0 bottom-0 flex h-9 items-center pe-2"><div class="bg-token-bg-elevated-secondary text-token-text-secondary flex items-center gap-4 rounded-sm px-2 font-sans text-xs"></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="whitespace-pre! language-swift">struct User: Decodable {
+    let id: Int
+    let isActive: Bool
 
-    </span><span><span class="hljs-keyword">enum</span></span><span> </span><span><span class="hljs-title class_">CodingKeys</span></span><span>: </span><span><span class="hljs-title class_ inherited__">String</span></span><span>, </span><span><span class="hljs-title class_ inherited__">CodingKey</span></span><span> {
-        </span><span><span class="hljs-keyword">case</span></span><span> id
-        </span><span><span class="hljs-keyword">case</span></span><span> isActive </span><span><span class="hljs-operator">=</span></span><span> </span><span><span class="hljs-string">"is_active"</span></span><span>
+    enum CodingKeys: String, CodingKey {
+       case id
+       case isActive = "is_active"
     }
 
-    </span><span><span class="hljs-keyword">init</span></span><span>(</span><span><span class="hljs-params">from</span></span><span> </span><span><span class="hljs-params">decoder</span></span><span>: </span><span><span class="hljs-type">Decoder</span></span><span>) </span><span><span class="hljs-keyword">throws</span></span><span> {
-        </span><span><span class="hljs-keyword">let</span></span><span> container </span><span><span class="hljs-operator">=</span></span><span> </span><span><span class="hljs-keyword">try</span></span><span> decoder.container(keyedBy: </span><span><span class="hljs-type">CodingKeys</span></span><span>.</span><span><span class="hljs-keyword">self</span></span><span>)
-        id </span><span><span class="hljs-operator">=</span></span><span> </span><span><span class="hljs-keyword">try</span></span><span> container.decode(</span><span><span class="hljs-type">Int</span></span><span>.</span><span><span class="hljs-keyword">self</span></span><span>, forKey: .id)
-        isActive </span><span><span class="hljs-operator">=</span></span><span> (</span><span><span class="hljs-keyword">try?</span></span><span> container.decode(</span><span><span class="hljs-type">Bool</span></span><span>.</span><span><span class="hljs-keyword">self</span></span><span>, forKey: .isActive)) </span><span><span class="hljs-operator">??</span></span><span> </span><span><span class="hljs-literal">false</span></span><span>
+   init(from decoder: Decoder) throws</span></span><span> {
+       let container = try decoder.container(keyedBy: CodingKeys.self)
+        id = try container.decode(Int.self, forKey: .id)
+        isActive = (try?</span></span><span> container.decode(Bool.self, forKey: .isActive)) ?? false
     }
 }
 </span></span></code></div></div></pre>
 <hr data-start="3619" data-end="3622">
 <h2 data-start="3624" data-end="3648">Custom Encoding Logic</h2>
-<pre class="overflow-visible! px-0!" data-start="3650" data-end="4004"><div class="contain-inline-size rounded-2xl corner-superellipse/1.1 relative bg-token-sidebar-surface-primary"><div class="sticky top-[calc(var(--sticky-padding-top)+9*var(--spacing))]"><div class="absolute end-0 bottom-0 flex h-9 items-center pe-2"><div class="bg-token-bg-elevated-secondary text-token-text-secondary flex items-center gap-4 rounded-sm px-2 font-sans text-xs"></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="whitespace-pre! language-swift"><span><span><span class="hljs-keyword">struct</span></span><span> </span><span><span class="hljs-title class_">User</span></span><span>: </span><span><span class="hljs-title class_ inherited__">Encodable</span></span><span> {
-    </span><span><span class="hljs-keyword">let</span></span><span> id: </span><span><span class="hljs-type">Int</span></span><span>
-    </span><span><span class="hljs-keyword">let</span></span><span> password: </span><span><span class="hljs-type">String</span></span><span>
+<pre class="overflow-visible! px-0!" data-start="3650" data-end="4004"><div class="contain-inline-size rounded-2xl corner-superellipse/1.1 relative bg-token-sidebar-surface-primary"><div class="sticky top-[calc(var(--sticky-padding-top)+9*var(--spacing))]"><div class="absolute end-0 bottom-0 flex h-9 items-center pe-2"><div class="bg-token-bg-elevated-secondary text-token-text-secondary flex items-center gap-4 rounded-sm px-2 font-sans text-xs"></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="whitespace-pre! language-swift"><span><span>struct User: Encodable{
+    let id: Int
+    let password: String
 
-    </span><span><span class="hljs-keyword">enum</span></span><span> </span><span><span class="hljs-title class_">CodingKeys</span></span><span>: </span><span><span class="hljs-title class_ inherited__">String</span></span><span>, </span><span><span class="hljs-title class_ inherited__">CodingKey</span></span><span> {
-        </span><span><span class="hljs-keyword">case</span></span><span> id
+   enum CodingKeys: String, CodingKey {
+        case id
     }
 
-    </span><span><span class="hljs-keyword">func</span></span><span> </span><span><span class="hljs-title function_">encode</span></span><span>(</span><span><span class="hljs-params">to</span></span><span> </span><span><span class="hljs-params">encoder</span></span><span>: </span><span><span class="hljs-type">Encoder</span></span><span>) </span><span><span class="hljs-keyword">throws</span></span><span> {
-        </span><span><span class="hljs-keyword">var</span></span><span> container </span><span><span class="hljs-operator">=</span></span><span> encoder.container(keyedBy: </span><span><span class="hljs-type">CodingKeys</span></span><span>.</span><span><span class="hljs-keyword">self</span></span><span>)
-        </span><span><span class="hljs-keyword">try</span></span><span> container.encode(id, forKey: .id)
-        </span><span><span class="hljs-comment">// password intentionally excluded</span></span><span>
+  func encode(to encoder: Encoder) throws {
+        var container = encoder.container(keyedBy: CodingKeys.self)
+        try container.encode(id, forKey: .id)
+        // password intentionally excluded</span></span><span>
     }
 }
 </span></span></code></div></div></pre>
