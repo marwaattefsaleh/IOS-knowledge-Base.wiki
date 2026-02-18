@@ -373,7 +373,6 @@ struct MyApp: App {
 <p><code inline="">scenePhase</code>, tasks, and state wrappers drive the app’s behavior</p>
 </li>
 </ul>
-<p>Let me know if you want diagrams, code samples, animations, or UIKit-to-SwiftUI comparison tables!</p></body></html>
 
 # ✅ some vs any in SwiftUI
 Swift has two ways to use protocols as types:
