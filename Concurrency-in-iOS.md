@@ -1,8 +1,17 @@
 Concurrency is the ability of your app to execute multiple tasks at the same time. In iOS development, proper use of concurrency improves app responsiveness, performance, and user experience.
+
+
 # What is Concurrency?
 - Concurrency allows your app to perform multiple tasks at the same time without blocking the main thread.
 - Parallelism is a type of concurrency where tasks truly run at the same time on multiple cores.
 - In iOS, the main thread (UI thread) must remain responsive, so long-running operations should run on background threads.
+
+**It's important to distinguish concurrency from parallelism:**
+
+Concurrency: Multiple tasks are in progress and their execution is interleaved. They may or may not run at the exact same time.
+Parallelism: Multiple tasks actually execute simultaneously on different CPU cores.
+
+For example, an app can download data while the user scrolls a list. That's concurrency. On a multi-core device, those operations may also run in parallel.
 
 Example of a blocking task (bad):
 ```
