@@ -360,8 +360,37 @@ Checkout only parts of a repo.
 
 ---
 
-## 18. Summary
+# Git Interview Questions & Answers
 
-This wiki gives a full overview of Git basics, intermediate features, and advanced concepts like merge-base, fast-forward merges, rebase strategies, hooks, and workflows.
-
-You can keep expanding this section with examples, diagrams, and real scenarios from your iOS projects.
+| # | Question | Answer |
+|---|---|---|
+| 1 | What does the command `git clone` do? | Copies a repository from a remote source |
+| 2 | What contains values for every user on the system? | `gitconfig` file |
+| 3 | Which year was Git released? | 2005 |
+| 4 | What command lets you create a connection between a local and remote repository? | `git remote add origin <remote-url>` |
+| 5 | How do I add a message to a commit? | `git commit -m "Fix error in xxxx"` |
+| 6 | Which Git command helps to add multiple changes at the same time? | `git add .` |
+| 7 | How do I get code from another repository on GitHub? | Forking through the GitHub interface |
+| 8 | What is `git reset --hard` used for? | Resets the staging area and working directory, discarding uncommitted changes |
+| 9 | What command is used to connect a remote repository with a local repository? | `git remote add <name> <url>` |
+| 10 | Which Git command is used to return to the `master` branch? | `git checkout master` |
+| 11 | What language is Git written in? | C |
+| 12 | How many main states can a file reside in Git? | 3 — Modified, Staged, Committed |
+| 13 | Which command creates an empty Git repository in the specified directory? | `git init` |
+| 14 | Which Git command removes untracked files from your working directory? | `git clean` |
+| 15 | Which flag enables showing the diff introduced in each commit by the `git log` command? | `-p` |
+| 16 | Which Git command is used to set your username during Git's initial setup? | `git config --global user.name "Rajneesh"` |
+| 17 | Which Git command changes where the `HEAD` pointer points and can modify the contents of the working directory? | `checkout` |
+| 18 | The files that can be committed are always present in Git's ______. | Staging area |
+| 19 | Which option of the `remote` command adds a new remote Git repository as a short name for easy reference? | `add` |
+| 20 | Which command downloads all objects and references from a specified repository? | `git fetch` |
+| 21 | Which commands will merge `branch-a` into the `master` branch? | `git checkout master` then `git merge branch-a` |
+| 22 | What is the purpose of the `git add` command? | To stage changes for the next commit |
+| 23 | What is a commit hash in Git? | A unique identifier for a commit |
+| 24 | What are the main objectives of Git? | Speed, data integrity, and support for distributed non-linear workflows |
+| 25 | Which command is used to create a new Git repository? | `git init` |
+| 26 | What do you call a system that records a project's code changes over time? | Version Control System (VCS) |
+| 27 | Which command is used to create a Git branch? | `git branch <branch-name>` |
+| 28 | Which command shows the diff introduced in each of the last two commits? | `git log -p -2` |
+| 29 | Which command shows tracked files, untracked files, and changes without showing commit records? | `git status` |
+| 30 | Which Git command is used to switch between branches in a repository? | `checkout` |
