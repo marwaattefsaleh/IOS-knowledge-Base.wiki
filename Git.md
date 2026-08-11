@@ -364,33 +364,49 @@ Checkout only parts of a repo.
 
 | # | Question | Answer |
 |---|---|---|
-| 1 | What does the command `git clone` do? | Copies a repository from a remote source |
-| 2 | What contains values for every user on the system? | `gitconfig` file |
-| 3 | Which year was Git released? | 2005 |
-| 4 | What command lets you create a connection between a local and remote repository? | `git remote add origin <remote-url>` |
-| 5 | How do I add a message to a commit? | `git commit -m "Fix error in xxxx"` |
-| 6 | Which Git command helps to add multiple changes at the same time? | `git add .` |
-| 7 | How do I get code from another repository on GitHub? | Forking through the GitHub interface |
-| 8 | What is `git reset --hard` used for? | Resets the staging area and working directory, discarding uncommitted changes |
-| 9 | What command is used to connect a remote repository with a local repository? | `git remote add <name> <url>` |
-| 10 | Which Git command is used to return to the `master` branch? | `git checkout master` |
-| 11 | What language is Git written in? | C |
-| 12 | How many main states can a file reside in Git? | 3 — Modified, Staged, Committed |
-| 13 | Which command creates an empty Git repository in the specified directory? | `git init` |
-| 14 | Which Git command removes untracked files from your working directory? | `git clean` |
-| 15 | Which flag enables showing the diff introduced in each commit by the `git log` command? | `-p` |
-| 16 | Which Git command is used to set your username during Git's initial setup? | `git config --global user.name "Rajneesh"` |
-| 17 | Which Git command changes where the `HEAD` pointer points and can modify the contents of the working directory? | `checkout` |
-| 18 | The files that can be committed are always present in Git's ______. | Staging area |
-| 19 | Which option of the `remote` command adds a new remote Git repository as a short name for easy reference? | `add` |
-| 20 | Which command downloads all objects and references from a specified repository? | `git fetch` |
-| 21 | Which commands will merge `branch-a` into the `master` branch? | `git checkout master` then `git merge branch-a` |
-| 22 | What is the purpose of the `git add` command? | To stage changes for the next commit |
-| 23 | What is a commit hash in Git? | A unique identifier for a commit |
-| 24 | What are the main objectives of Git? | Speed, data integrity, and support for distributed non-linear workflows |
-| 25 | Which command is used to create a new Git repository? | `git init` |
-| 26 | What do you call a system that records a project's code changes over time? | Version Control System (VCS) |
-| 27 | Which command is used to create a Git branch? | `git branch <branch-name>` |
-| 28 | Which command shows the diff introduced in each of the last two commits? | `git log -p -2` |
-| 29 | Which command shows tracked files, untracked files, and changes without showing commit records? | `git status` |
-| 30 | Which Git command is used to switch between branches in a repository? | `checkout` |
+| 1 | What is the primary purpose of Git? | Version control
+| 2 | What type of version control system is Git? | Distributed (decentralized) VCS
+| 3 | Which year was Git released? | 2005
+| 4 | What language is Git written in? | C
+| 5 | What are the main objectives of Git? | Speed, data integrity, and support for distributed non-linear workflows
+| 6 | How many main states can a file reside in Git? | 3 — Modified, Staged, Committed
+| 7 | What is the staging area in Git? | The area where changes are prepared before committing
+| 8 | What is the purpose of git add? | To stage changes for the next commit
+| 9 | Which command stages all changes in the current directory? | git add .
+| 10 | How do you check the status of your working directory? | git status
+| 11 | Which command creates an empty Git repository? | git init
+| 12 | How do you get a copy of an existing Git repository? | git clone <repository-url>
+| 13 | What does git clone do? | Copies a repository from a remote source
+| 14 | How can you create a Git repository? | Create a local project and run git init, or clone an existing remote repository
+| 15 | What command connects a local repository to a remote repository? | git remote add origin <remote-url>
+| 16 | What does git remote -v display? | A list of remote repositories and their URLs
+| 17 | Which command downloads objects and references from a remote repository without merging? | git fetch
+| 18 | Which command is equivalent to fetching and merging changes? | git pull
+| 19 | What is the act of transferring commits from a local repository to a remote repository called? | Push
+| 20 | Which command pushes commits to a remote repository? | git push
+| 21 | How do you create a new Git branch? | git branch <branch-name>
+| 22 | In git checkout -b <branch-name>, what does -b indicate? | Create a new branch
+| 23 | Which command is used to switch between branches? | git checkout <branch-name>
+| 24 | Which command switches to the master branch? | git checkout master
+| 25 | How do you merge branch-a into master? | git checkout master then git merge branch-a
+| 26 | How do you create a commit with a message? | git commit -m "Fix error in xxxx"27 | What is a commit hash? | A unique identifier for a commit
+| 28 | Which command shows the history of a repository? | git log
+| 29 | Which command gives a high-level, one-line overview of project history? | git log --oneline
+| 30 | Which flag shows the diff introduced by each commit in git log? | -p
+| 31 | Which command shows the changes introduced in the last two commits? | git log -p -2
+| 32 | What information does git log contain? | Commit hash, commit date, and author information
+| 33 | Which command shows all Git configuration parameters? | git config --list
+| 34 | Which command sets the Git username globally? | git config --global user.name "Rajneesh"
+| 35 | Which command configures Emacs as the default Git editor? | git config --global core.editor emacs
+| 36 | What is the default editor commonly used by Git on Windows installations? | Vim
+| 37 | Which command-line environment is commonly used for interacting with Git on Windows? | Git Bash
+| 38 | Which command is used to undo a commit by creating a new reversing commit? | git revert <commit>
+| 39 | What is git reset --hard used for? | Resets the staging area and working directory, discarding uncommitted changes
+| 40 | Which command removes untracked files from the working directory? | git clean
+| 41 | Which command shows modified files and the changes introduced in commits? | git log -p
+| 42 | Which command is used to set a remote repository's short name? | git remote add <name> <url>
+| 43 | Which option of git remote adds a new remote repository? | add44 | Which vendor acquired GitHub for $7.5 billion in 2018? | Microsoft
+| 45 | Which hashing/checksum technique was historically used by Git? | SHA-1
+| 46 | What is a Version Control System (VCS)? | A system that records a project's code changes over time
+| 47 | How do you get code from another repository on GitHub? | Fork the repository through the GitHub interface
+| 48 | Which command changes where HEAD points and can modify the working directory? | git checkout
