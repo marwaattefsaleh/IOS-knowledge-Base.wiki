@@ -1,5 +1,3 @@
-# Value Types in Swift
-
 
 This page explains how Swift’s value types (struct, enum, Array, Dictionary, Set, etc.) differ from reference types, including mutability, memory management, and real-world implications.
 
