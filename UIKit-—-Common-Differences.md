@@ -1,4 +1,4 @@
-# UIKit — Common Differences & Interview Questions
+# UIKit — Common Differences
 
 A collection of commonly asked UIKit comparison questions for iOS interviews.
 
